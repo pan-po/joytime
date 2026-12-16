@@ -1,6 +1,7 @@
 "use client";
 
 import { Gamepad2Icon, HistoryIcon, LogOutIcon, UserIcon } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -28,7 +29,8 @@ export function AppNav({ name, avatarUrl }: AppNavProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
       <div className="mx-auto flex h-14 w-full max-w-5xl items-center gap-4 px-4">
-        <Link href="/games" className="text-lg font-semibold tracking-tight">
+        <Link href="/games" className="flex items-center gap-2 text-lg font-semibold tracking-tight">
+          <Image src="/logo.png" alt="" width={28} height={28} priority className="size-7 rounded-full" />
           joytime
         </Link>
         <nav aria-label="Main" className="flex items-center gap-1">
