@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="supported-color-schemes" content="light dark" />
+    <title>Your joytime sign-in code</title>
+    <!--
+      Supabase Auth template. Tables and inline styles because email clients
+      ignore most modern CSS. Colours mirror the app's neutral palette
+      (background #f5f5f5, card #ffffff, ink #171717, muted #737373, rule #e5e5e5).
+    -->
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        -webkit-text-size-adjust: 100%;
+      }
+      a {
+        color: #171717;
+      }
+      @media (prefers-color-scheme: dark) {
+        .page {
+          background: #0a0a0a !important;
+        }
+        .card {
+          background: #171717 !important;
+          border-color: #2a2a2a !important;
+        }
+        .ink {
+          color: #fafafa !important;
+        }
+        .muted {
+          color: #a3a3a3 !important;
+        }
+        .code {
+          background: #0a0a0a !important;
+          border-color: #2a2a2a !important;
+          color: #fafafa !important;
+        }
+        .rule {
+          border-color: #2a2a2a !important;
+        }
+      }
+      @media only screen and (max-width: 520px) {
+        .card {
+          padding: 28px 20px !important;
+        }
+        .code {
+          font-size: 30px !important;
+          letter-spacing: 8px !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="page" style="margin: 0; padding: 0; background: #f5f5f5">
+    <!-- Inbox preview text; hidden in the body. -->
+    <div
+      style="
+        display: none;
+        max-height: 0;
+        overflow: hidden;
+        font-size: 1px;
+        line-height: 1px;
+        color: #f5f5f5;
+        opacity: 0;
+      "
+    >
+      {{ .Token }} is your joytime sign-in code. It expires in 10 minutes.
+    </div>
+
+    <table
+      role="presentation"
+      width="100%"
+      cellpadding="0"
+      cellspacing="0"
+      border="0"
+      class="page"
+      style="background: #f5f5f5"
+    >
+      <tr>
+        <td align="center" style="padding: 40px 16px">
+          <table
+            role="presentation"
+            width="100%"
+            cellpadding="0"
+            cellspacing="0"
+            border="0"
+            style="max-width: 480px"
+          >
+            <!-- Wordmark -->
+            <tr>
+              <td align="center" style="padding: 0 0 20px">
+                <span
+                  class="ink"
+                  style="
+                    font-family:
+                      -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica,
+                      Arial, sans-serif;
+                    font-size: 22px;
+                    font-weight: 700;
+                    letter-spacing: -0.3px;
+                    color: #171717;
+                  "
+                  >joytime</span
+                >
+              </td>
+            </tr>
+
+            <!-- Card -->
+            <tr>
+              <td
+                class="card"
+                style="
+                  background: #ffffff;
+                  border: 1px solid #e5e5e5;
+                  border-radius: 14px;
+                  padding: 36px 36px 32px;
+                "
+              >
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td
+                      class="ink"
+                      style="
+                        font-family:
+                          -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto,
+                          Helvetica, Arial, sans-serif;
+                        font-size: 22px;
+                        line-height: 28px;
+                        font-weight: 600;
+                        letter-spacing: -0.2px;
+                        color: #171717;
+                        padding: 0 0 8px;
+                      "
+                    >
+                      Your sign-in code
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      class="muted"
+                      style="
+                        font-family:
+                          -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto,
+                          Helvetica, Arial, sans-serif;
+                        font-size: 15px;
+                        line-height: 22px;
+                        color: #737373;
+                        padding: 0 0 24px;
+                      "
+                    >
+                      Enter this code on the sign-in screen for
+                      <span class="ink" style="color: #171717; font-weight: 500">{{ .Email }}</span
+                      >.
+                    </td>
+                  </tr>
+
+                  <!-- The code -->
+                  <tr>
+                    <td align="center" style="padding: 0 0 20px">
+                      <table
+                        role="presentation"
+                        cellpadding="0"
+                        cellspacing="0"
+                        border="0"
+                        width="100%"
+                      >
+                        <tr>
+                          <td
+                            class="code"
+                            align="center"
+                            style="
+                              background: #fafafa;
+                              border: 1px solid #e5e5e5;
+                              border-radius: 12px;
+                              padding: 22px 16px;
+                              font-family:
+                                ui-monospace, SFMono-Regular, Menlo, Consolas,
+                                &quot;Liberation Mono&quot;, monospace;
+                              font-size: 36px;
+                              line-height: 44px;
+                              font-weight: 700;
+                              letter-spacing: 12px;
+                              text-indent: 12px;
+                              color: #171717;
+                            "
+                          >
+                            {{ .Token }}
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td
+                      class="muted"
+                      align="center"
+                      style="
+                        font-family:
+                          -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto,
+                          Helvetica, Arial, sans-serif;
+                        font-size: 13px;
+                        line-height: 20px;
+                        color: #737373;
+                        padding: 0 0 28px;
+                      "
+                    >
+                      This code expires in
+                      <strong class="ink" style="color: #171717">10 minutes</strong> and can be used
+                      once.
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="rule" style="border-top: 1px solid #e5e5e5; padding: 20px 0 0">
+                      <p
+                        class="muted"
+                        style="
+                          margin: 0;
+                          font-family:
+                            -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto,
+                            Helvetica, Arial, sans-serif;
+                          font-size: 13px;
+                          line-height: 20px;
+                          color: #737373;
+                        "
+                      >
+                        Didn't try to sign in? You can safely ignore this email. Nobody can access
+                        your account without this code.
+                      </p>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- Footer -->
+            <tr>
+              <td
+                align="center"
+                class="muted"
+                style="
+                  font-family:
+                    -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica,
+                    Arial, sans-serif;
+                  font-size: 12px;
+                  line-height: 18px;
+                  color: #737373;
+                  padding: 20px 8px 0;
+                "
+              >
+                Sent by joytime ·
+                <a
+                  href="{{ .SiteURL }}"
+                  class="muted"
+                  style="color: #737373; text-decoration: underline"
+                  >{{ .SiteURL }}</a
+                >
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

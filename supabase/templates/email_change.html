@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="supported-color-schemes" content="light dark" />
+    <title>Confirm your new joytime email</title>
+    <!--
+      Supabase Auth template, sent to the NEW address when a player changes
+      their email. Same layout and palette as magic_link.html.
+    -->
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        -webkit-text-size-adjust: 100%;
+      }
+      a {
+        color: #171717;
+      }
+      @media (prefers-color-scheme: dark) {
+        .page {
+          background: #0a0a0a !important;
+        }
+        .card {
+          background: #171717 !important;
+          border-color: #2a2a2a !important;
+        }
+        .ink {
+          color: #fafafa !important;
+        }
+        .muted {
+          color: #a3a3a3 !important;
+        }
+        .code {
+          background: #0a0a0a !important;
+          border-color: #2a2a2a !important;
+          color: #fafafa !important;
+        }
+        .rule {
+          border-color: #2a2a2a !important;
+        }
+      }
+      @media only screen and (max-width: 520px) {
+        .card {
+          padding: 28px 20px !important;
+        }
+        .code {
+          font-size: 30px !important;
+          letter-spacing: 8px !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="page" style="margin: 0; padding: 0; background: #f5f5f5">
+    <div
+      style="
+        display: none;
+        max-height: 0;
+        overflow: hidden;
+        font-size: 1px;
+        line-height: 1px;
+        color: #f5f5f5;
+        opacity: 0;
+      "
+    >
+      {{ .Token }} is your code to confirm {{ .NewEmail }} on joytime. It expires in 10 minutes.
+    </div>
+
+    <table
+      role="presentation"
+      width="100%"
+      cellpadding="0"
+      cellspacing="0"
+      border="0"
+      class="page"
+      style="background: #f5f5f5"
+    >
+      <tr>
+        <td align="center" style="padding: 40px 16px">
+          <table
+            role="presentation"
+            width="100%"
+            cellpadding="0"
+            cellspacing="0"
+            border="0"
+            style="max-width: 480px"
+          >
+            <tr>
+              <td align="center" style="padding: 0 0 20px">
+                <span
+                  class="ink"
+                  style="
+                    font-family:
+                      -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica,
+                      Arial, sans-serif;
+                    font-size: 22px;
+                    font-weight: 700;
+                    letter-spacing: -0.3px;
+                    color: #171717;
+                  "
+                  >joytime</span
+                >
+              </td>
+            </tr>
+
+            <tr>
+              <td
+                class="card"
+                style="
+                  background: #ffffff;
+                  border: 1px solid #e5e5e5;
+                  border-radius: 14px;
+                  padding: 36px 36px 32px;
+                "
+              >
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td
+                      class="ink"
+                      style="
+                        font-family:
+                          -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto,
+                          Helvetica, Arial, sans-serif;
+                        font-size: 22px;
+                        line-height: 28px;
+                        font-weight: 600;
+                        letter-spacing: -0.2px;
+                        color: #171717;
+                        padding: 0 0 8px;
+                      "
+                    >
+                      Confirm your new email
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      class="muted"
+                      style="
+                        font-family:
+                          -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto,
+                          Helvetica, Arial, sans-serif;
+                        font-size: 15px;
+                        line-height: 22px;
+                        color: #737373;
+                        padding: 0 0 24px;
+                      "
+                    >
+                      You asked to move your joytime account from
+                      <span class="ink" style="color: #171717; font-weight: 500">{{ .Email }}</span>
+                      to
+                      <span class="ink" style="color: #171717; font-weight: 500"
+                        >{{ .NewEmail }}</span
+                      >. Enter this code on your profile page to finish.
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td align="center" style="padding: 0 0 20px">
+                      <table
+                        role="presentation"
+                        cellpadding="0"
+                        cellspacing="0"
+                        border="0"
+                        width="100%"
+                      >
+                        <tr>
+                          <td
+                            class="code"
+                            align="center"
+                            style="
+                              background: #fafafa;
+                              border: 1px solid #e5e5e5;
+                              border-radius: 12px;
+                              padding: 22px 16px;
+                              font-family:
+                                ui-monospace, SFMono-Regular, Menlo, Consolas,
+                                &quot;Liberation Mono&quot;, monospace;
+                              font-size: 36px;
+                              line-height: 44px;
+                              font-weight: 700;
+                              letter-spacing: 12px;
+                              text-indent: 12px;
+                              color: #171717;
+                            "
+                          >
+                            {{ .Token }}
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td
+                      class="muted"
+                      align="center"
+                      style="
+                        font-family:
+                          -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto,
+                          Helvetica, Arial, sans-serif;
+                        font-size: 13px;
+                        line-height: 20px;
+                        color: #737373;
+                        padding: 0 0 28px;
+                      "
+                    >
+                      This code expires in
+                      <strong class="ink" style="color: #171717">10 minutes</strong>. Your sign-in
+                      email stays the same until you enter it.
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="rule" style="border-top: 1px solid #e5e5e5; padding: 20px 0 0">
+                      <p
+                        class="muted"
+                        style="
+                          margin: 0;
+                          font-family:
+                            -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto,
+                            Helvetica, Arial, sans-serif;
+                          font-size: 13px;
+                          line-height: 20px;
+                          color: #737373;
+                        "
+                      >
+                        Didn't request this? Ignore this email and nothing changes. If you keep
+                        getting these, sign in and check your profile.
+                      </p>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr>
+              <td
+                align="center"
+                class="muted"
+                style="
+                  font-family:
+                    -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, Helvetica,
+                    Arial, sans-serif;
+                  font-size: 12px;
+                  line-height: 18px;
+                  color: #737373;
+                  padding: 20px 8px 0;
+                "
+              >
+                Sent by joytime ·
+                <a
+                  href="{{ .SiteURL }}"
+                  class="muted"
+                  style="color: #737373; text-decoration: underline"
+                  >{{ .SiteURL }}</a
+                >
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
