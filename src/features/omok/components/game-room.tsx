@@ -5,11 +5,13 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
 import { toast } from "sonner";
 
+import { Confetti } from "@/components/brand/confetti";
 import { ConfirmDialog } from "@/components/layout/confirm-dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { claimTimeout, playMove, resignGame } from "@/features/omok/actions";
-import { OmokBoard, STONE_CLASSES, cellName } from "@/features/omok/components/omok-board";
+import { OmokBoard, cellName } from "@/features/omok/components/omok-board";
+import { STONE_CLASSES } from "@/features/omok/stones";
 import { useGameChannel } from "@/features/omok/components/use-game-channel";
 import { type Move, initialState, replayMoves } from "@/features/omok/engine";
 import {
@@ -102,8 +104,8 @@ export function GameRoom({ game: initial, directory, viewerId }: GameRoomProps) 
 
   if (!game) {
     return (
-      <div className="rounded-xl border border-dashed border-border p-10 text-center">
-        <p className="font-medium">This game was cancelled.</p>
+      <div className="rounded-2xl border border-dashed border-border bg-card/40 p-10 text-center">
+        <p className="font-heading text-lg font-medium">This game was cancelled.</p>
         <Button className="mt-4" variant="outline" render={<Link href={OMOK_PATH} />}>
           Back to omok
         </Button>
@@ -346,10 +348,11 @@ function ResultCard({
   const tone = result === "won" ? "won" : result === "lost" ? "lost" : "draw";
 
   return (
-    <div className="absolute inset-0 z-20 flex items-center justify-center rounded-md bg-background/70 p-4 backdrop-blur-[3px]">
+    <div className="absolute inset-0 z-20 flex items-center justify-center rounded-xl bg-background/70 p-4 backdrop-blur-[3px]">
+      {tone === "won" ? <Confetti /> : null}
       <div
         className={cn(
-          "w-full max-w-sm animate-omok-rise rounded-2xl border bg-card p-6 text-center shadow-2xl",
+          "relative z-40 w-full max-w-sm animate-omok-rise rounded-3xl border bg-card p-6 text-center shadow-2xl",
           tone === "won" ? "border-success/60" : "border-border",
         )}
       >
@@ -409,7 +412,7 @@ function PlayerCard({
   return (
     <div
       className={cn(
-        "relative flex items-center gap-3 rounded-xl border bg-card px-3.5 py-2.5 transition-all duration-500",
+        "relative flex items-center gap-3 rounded-2xl border bg-card px-3.5 py-2.5 transition-all duration-500",
         align === "right" && "sm:flex-row-reverse sm:text-right",
         onTurn ? "animate-omok-pulse border-brand" : "border-border",
         won &&

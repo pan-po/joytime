@@ -1,8 +1,10 @@
+import { ArrowRightIcon, Gamepad2Icon, SparklesIcon, UsersIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 import { PageHeader } from "@/components/layout/page-header";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { OmokCover } from "@/features/omok/components/omok-cover";
 
 export const metadata: Metadata = { title: "Games" };
 
@@ -12,7 +14,9 @@ const GAMES = [
     slug: "omok",
     name: "Omok",
     tagline: "Five in a row. Black moves first; exactly five wins.",
-    players: "2 players · bot available",
+    players: "2 players",
+    extras: ["Bot available", "Live boards"],
+    Cover: OmokCover,
   },
 ] as const;
 
@@ -25,27 +29,47 @@ export default function GamesPage() {
   return (
     <>
       <PageHeader
+        eyebrow="The shelf"
         title="Games"
         description="Pick a game to see your matches and start a new one."
+        icon={<Gamepad2Icon />}
       />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {GAMES.map((game) => (
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {GAMES.map(({ slug, name, tagline, players, extras, Cover }) => (
           <Link
-            key={game.slug}
-            href={`/games/${game.slug}`}
-            className="group rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            key={slug}
+            href={`/games/${slug}`}
+            className="group block lift overflow-hidden rounded-2xl bg-card ring-1 ring-border outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           >
-            <Card className="h-full transition-colors group-hover:bg-muted/50">
-              <CardHeader>
-                <CardTitle>{game.name}</CardTitle>
-                <CardDescription>{game.tagline}</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <p className="text-xs text-muted-foreground">{game.players}</p>
-              </CardContent>
-            </Card>
+            <Cover className="aspect-16/10" />
+            <div className="p-5">
+              <div className="flex items-center gap-2">
+                <h2 className="text-xl font-semibold">{name}</h2>
+                <ArrowRightIcon className="ml-auto size-5 text-primary transition-transform group-hover:translate-x-1" />
+              </div>
+              <p className="mt-1 text-sm text-muted-foreground">{tagline}</p>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                <Badge variant="secondary">
+                  <UsersIcon /> {players}
+                </Badge>
+                {extras.map((extra) => (
+                  <Badge key={extra} variant="outline">
+                    {extra}
+                  </Badge>
+                ))}
+              </div>
+            </div>
           </Link>
         ))}
+        <div className="flex min-h-64 flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-card/40 p-6 text-center">
+          <span className="flex size-11 items-center justify-center rounded-xl bg-primary/15 text-primary ring-1 ring-primary/30">
+            <SparklesIcon className="size-5" aria-hidden="true" />
+          </span>
+          <p className="font-heading text-lg font-medium">More games soon</p>
+          <p className="max-w-xs text-sm text-muted-foreground">
+            New tables join the shelf one at a time.
+          </p>
+        </div>
       </div>
     </>
   );

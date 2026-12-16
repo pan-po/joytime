@@ -37,6 +37,29 @@
       resign → result card (no rematch), open game join with live updates both ways,
       invitation by name (case-insensitive), unknown name error
 
+## Phase 6 — Visual identity (2026-12-16)
+
+Goal: the app should feel like a game lounge for friends (fun, relaxed), not an admin panel.
+Palette comes from `logo.png`: deep navy, cyan, coral, white. One theme (navy), no toggle.
+
+- [x] Theme: logo palette tokens, Fredoka headings + Nunito body, glowing page background, playful radius
+- [x] Shell: glass nav with logo mark and pill tabs; page header with eyebrow + icon; friendlier empty state
+- [x] Landing page `/` for visitors (hero + animated demo board, how it works, games, features, footer);
+      proxy lets anonymous visitors see it, signed-in users still land on `/games`
+- [x] Login: hero column + demo board next to the card
+- [x] Games catalogue: cover art tiles (CSS board) + "coming soon" tiles
+- [x] Omok hub: colourful stat tiles, section icons, richer game cards, result chips
+- [x] Game room: warmer board frame, confetti on a win
+- [x] Profile: avatar hero card
+- [x] `npm run check` green; pages render (dev server smoke test)
+
+Assets (optional, owner): transparent logo mark (SVG), omok cover art 1024², hero illustration.
+Everything ships with CSS fallbacks, so none of these block.
+
+Review: verified with playwright-cli screenshots (landing desktop/mobile, login, mock hub + finished
+board). Stone styles moved to `stones.ts` (see lessons). `/` is now public; signed-in users still
+land on `/games`.
+
 ## Phase 5 — Ship
 
 - [ ] Supabase prod project: Resend SMTP + templates + email settings (`docs/auth-email.md`)

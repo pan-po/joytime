@@ -15,10 +15,10 @@ import { requireUser } from "@/server/auth";
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="flex min-h-full flex-1 flex-col">
-      <Suspense fallback={<Skeleton className="h-14 w-full rounded-none" />}>
+      <Suspense fallback={<Skeleton className="h-16 w-full rounded-none" />}>
         <SignedInChrome />
       </Suspense>
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:py-10">
         <Suspense fallback={<Skeleton className="h-40 w-full" />}>{children}</Suspense>
       </main>
     </div>

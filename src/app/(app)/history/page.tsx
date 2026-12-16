@@ -1,3 +1,4 @@
+import { HistoryIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
@@ -17,7 +18,12 @@ export const metadata: Metadata = { title: "History" };
 export default function HistoryPage() {
   return (
     <>
-      <PageHeader title="History" description="Your finished matches across every game." />
+      <PageHeader
+        eyebrow="Your record"
+        title="History"
+        description="Your finished matches across every game."
+        icon={<HistoryIcon />}
+      />
       <Suspense fallback={<Skeleton className="h-40 w-full rounded-xl" />}>
         <HistoryList />
       </Suspense>

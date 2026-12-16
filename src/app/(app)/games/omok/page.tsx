@@ -1,3 +1,4 @@
+import { CircleDotIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -19,8 +20,10 @@ export default function OmokHubPage() {
   return (
     <>
       <PageHeader
+        eyebrow="Game hub"
         title="Omok"
         description="Five in a row. Black moves first; exactly five wins."
+        icon={<CircleDotIcon />}
         actions={
           <>
             <Button variant="outline" render={<Link href="/games" />}>
@@ -59,7 +62,7 @@ function HubSkeleton() {
     <div className="space-y-8">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {Array.from({ length: 4 }, (_, i) => (
-          <Skeleton key={i} className="h-20 rounded-xl" />
+          <Skeleton key={i} className="h-20 rounded-2xl" />
         ))}
       </div>
       <Skeleton className="h-32 rounded-xl" />

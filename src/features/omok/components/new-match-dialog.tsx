@@ -2,7 +2,7 @@
 
 import { BotIcon, GlobeIcon, PlusIcon, UserPlusIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useState } from "react";
 
 import { Field, fieldAria } from "@/components/forms/field";
 import { FormMessage } from "@/components/forms/form-message";
@@ -18,13 +18,13 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { createMatch } from "@/features/omok/actions";
+import { type GameRef, createMatch } from "@/features/omok/actions";
 import { BOARD_SIZE_DEFAULT, BOARD_SIZE_MAX, BOARD_SIZE_MIN } from "@/features/omok/engine";
 import { BOT_LEVEL_LABELS, OMOK_PATH } from "@/features/omok/lobby";
 import { BOT_LEVELS } from "@/features/omok/row";
 import { type MatchMode } from "@/features/omok/schema";
 import { useDialogOpen } from "@/hooks/use-dialog-open";
-import { idleResult } from "@/lib/action-result";
+import { type ActionResult, idleResult } from "@/lib/action-result";
 import { cn } from "@/lib/utils";
 
 const BOARD_SIZES = Array.from(
@@ -60,22 +60,28 @@ export function NewMatchDialog() {
 
 function NewMatchForm({ onDone }: { onDone: () => void }) {
   const router = useRouter();
-  const [state, formAction] = useActionState(createMatch, idleResult);
+  // Navigate from inside the action, once per successful submit. An effect
+  // keyed on the result would replay whenever the hub is shown again (the
+  // App Router keeps it mounted in a hidden <Activity>, and the closing
+  // dialog's form never unmounts while hidden), sending the player straight
+  // back into the game they just left.
+  const [state, formAction] = useActionState(
+    async (previous: ActionResult<GameRef>, formData: FormData) => {
+      const result = await createMatch(previous, formData);
+      if (result.status === "success" && result.data) {
+        onDone();
+        router.push(`${OMOK_PATH}/${result.data.id}`);
+      }
+      return result;
+    },
+    idleResult,
+  );
   const [mode, setMode] = useState<MatchMode>("bot");
   // React resets the form after every action, including a failed one. The
   // mode travels in a hidden input (immune to reset) and the friend field is
   // controlled, so a typo does not throw the user back to "Bot".
   const [opponent, setOpponent] = useState("");
   const errors = state.status === "error" ? state.fieldErrors : undefined;
-
-  // Close first: the dialog unmounts its form, so the success result cannot
-  // redirect again when the (Activity-preserved) hub is shown later.
-  useEffect(() => {
-    if (state.status === "success" && state.data) {
-      onDone();
-      router.push(`${OMOK_PATH}/${state.data.id}`);
-    }
-  }, [state, router, onDone]);
 
   return (
     <form action={formAction} className="space-y-4" noValidate>

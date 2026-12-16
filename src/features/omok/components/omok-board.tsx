@@ -3,6 +3,7 @@
 import { memo } from "react";
 
 import { BLACK, type Board, EMPTY, type Move, WHITE } from "@/features/omok/engine";
+import { STONE_CLASSES } from "@/features/omok/stones";
 import { cn } from "@/lib/utils";
 
 interface OmokBoardProps {
@@ -27,11 +28,6 @@ const WIN_STAGGER_MS = 90;
 export function cellName(row: number, col: number): string {
   return `${COLUMN_LABELS[col] ?? col + 1}${row + 1}`;
 }
-
-export const STONE_CLASSES = {
-  black: "bg-[radial-gradient(circle_at_35%_30%,#555,#111_70%)]",
-  white: "bg-[radial-gradient(circle_at_35%_30%,#fff,#d9d3c6_75%)] ring-1 ring-black/15",
-} as const;
 
 /**
  * The board: a square CSS grid of buttons, one per cell, stones drawn inside
@@ -59,7 +55,7 @@ export const OmokBoard = memo(function OmokBoard({
       role="grid"
       aria-label={`Omok board, ${size} by ${size}`}
       className={cn(
-        "grid aspect-square w-full max-w-[min(100%,70vh)] overflow-hidden rounded-md border bg-[#e8c99a] transition-[box-shadow,border-color,opacity] duration-300 dark:bg-[#8a6a42]",
+        "grid aspect-square w-full max-w-[min(100%,70vh)] overflow-hidden rounded-xl border bg-[#e8c99a] transition-[box-shadow,border-color,opacity] duration-300 dark:bg-[#8a6a42]",
         active
           ? "border-brand shadow-[0_0_0_4px_color-mix(in_oklab,var(--color-brand)_18%,transparent),0_12px_40px_-12px_color-mix(in_oklab,var(--color-brand)_45%,transparent)]"
           : "border-foreground/30 shadow-sm",

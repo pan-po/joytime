@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { EmptyState } from "@/components/layout/empty-state";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -22,9 +23,9 @@ interface ResultsTableProps {
 }
 
 const TONE = {
-  won: "text-success",
-  lost: "text-destructive",
-  draw: "text-muted-foreground",
+  won: "bg-success/15 text-success",
+  lost: "bg-brand/15 text-brand",
+  draw: "bg-muted text-muted-foreground",
 } as const;
 
 const LABEL = { won: "Won", lost: "Lost", draw: "Draw" } as const;
@@ -42,7 +43,7 @@ export function ResultsTable({
   }
 
   return (
-    <div className="overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10">
+    <div className="overflow-hidden rounded-2xl bg-card ring-1 ring-border">
       <Table>
         <TableHeader>
           <TableRow>
@@ -68,8 +69,15 @@ export function ResultsTable({
                   {opponentName(game, viewerId) ?? "—"}
                 </TableCell>
                 <TableCell className="capitalize">{mine ?? "—"}</TableCell>
-                <TableCell className={cn("font-medium", result ? TONE[result] : "")}>
-                  {result ? `${LABEL[result]} · ${outcome}` : outcome}
+                <TableCell>
+                  {result ? (
+                    <Badge className={cn("gap-1.5", TONE[result])}>
+                      {LABEL[result]}
+                      <span className="opacity-70">· {outcome}</span>
+                    </Badge>
+                  ) : (
+                    outcome
+                  )}
                 </TableCell>
                 <TableCell className="text-right tabular-nums">{game.board_size}</TableCell>
                 <TableCell className="text-right">

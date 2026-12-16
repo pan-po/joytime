@@ -1,3 +1,4 @@
+import { UserRoundIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -19,7 +20,12 @@ export const metadata: Metadata = { title: "Profile" };
 export default function ProfilePage() {
   return (
     <>
-      <PageHeader title="Profile" description="How other players see you." />
+      <PageHeader
+        eyebrow="You"
+        title="Profile"
+        description="How other players see you."
+        icon={<UserRoundIcon />}
+      />
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader>

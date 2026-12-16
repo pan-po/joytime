@@ -1,13 +1,22 @@
+import {
+  FlagIcon,
+  Gamepad2Icon,
+  HandshakeIcon,
+  type LucideIcon,
+  PlayIcon,
+  RadioIcon,
+  TrophyIcon,
+} from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { EmptyState } from "@/components/layout/empty-state";
 import { Button } from "@/components/ui/button";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { GameCard } from "@/features/omok/components/game-card";
 import { ResultsTable } from "@/features/omok/components/results-table";
 import { groupGames, recordFor } from "@/features/omok/lobby";
 import type { GameRow } from "@/features/omok/row";
+import { cn } from "@/lib/utils";
 
 interface OmokHubProps {
   games: GameRow[];
@@ -27,15 +36,15 @@ export function OmokHub({ games, recent, finishedCount, viewerId }: OmokHubProps
   const joinable = [...groups.invites, ...groups.open];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Stat label="Played" value={record.played} />
-        <Stat label="Won" value={record.won} />
-        <Stat label="Lost" value={record.lost} />
-        <Stat label="Draws" value={record.drawn} />
+        <Stat label="Played" value={record.played} icon={Gamepad2Icon} tone="cyan" />
+        <Stat label="Won" value={record.won} icon={TrophyIcon} tone="success" />
+        <Stat label="Lost" value={record.lost} icon={FlagIcon} tone="brand" />
+        <Stat label="Draws" value={record.drawn} icon={HandshakeIcon} tone="muted" />
       </div>
 
-      <Section title="Your games">
+      <Section title="Your games" icon={PlayIcon} count={active.length}>
         {active.length === 0 ? (
           <EmptyState
             title="No games in play"
@@ -50,7 +59,7 @@ export function OmokHub({ games, recent, finishedCount, viewerId }: OmokHubProps
         )}
       </Section>
 
-      <Section title="Open games and invitations">
+      <Section title="Open games and invitations" icon={RadioIcon} count={joinable.length}>
         {joinable.length === 0 ? (
           <EmptyState
             title="Nobody is waiting right now"
@@ -67,6 +76,7 @@ export function OmokHub({ games, recent, finishedCount, viewerId }: OmokHubProps
 
       <Section
         title="Recent results"
+        icon={TrophyIcon}
         action={
           finishedCount > recent.length ? (
             <Button variant="ghost" size="sm" render={<Link href="/history" />}>
@@ -83,17 +93,29 @@ export function OmokHub({ games, recent, finishedCount, viewerId }: OmokHubProps
 
 function Section({
   title,
+  icon: Icon,
+  count,
   action,
   children,
 }: {
   title: string;
+  icon: LucideIcon;
+  count?: number;
   action?: ReactNode;
   children: ReactNode;
 }) {
   return (
-    <section className="space-y-3">
+    <section className="space-y-4">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
+        <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
+          <Icon className="size-5 text-primary" aria-hidden="true" />
+          {title}
+          {count ? (
+            <span className="rounded-full bg-primary/15 px-2 py-0.5 font-sans text-xs font-semibold text-primary">
+              {count}
+            </span>
+          ) : null}
+        </h2>
         {action}
       </div>
       {children}
@@ -101,13 +123,40 @@ function Section({
   );
 }
 
-function Stat({ label, value }: { label: string; value: number }) {
+const STAT_TONES = {
+  cyan: "from-cyan/25 text-cyan",
+  success: "from-success/25 text-success",
+  brand: "from-brand/25 text-brand",
+  muted: "from-muted text-muted-foreground",
+} as const;
+
+function Stat({
+  label,
+  value,
+  icon: Icon,
+  tone,
+}: {
+  label: string;
+  value: number;
+  icon: LucideIcon;
+  tone: keyof typeof STAT_TONES;
+}) {
   return (
-    <Card size="sm">
-      <CardHeader>
-        <CardDescription>{label}</CardDescription>
-        <CardTitle className="text-3xl tabular-nums">{value}</CardTitle>
-      </CardHeader>
-    </Card>
+    <div
+      className={cn(
+        "flex items-center gap-3 rounded-2xl bg-linear-to-br to-card p-4 ring-1 ring-border",
+        STAT_TONES[tone],
+      )}
+    >
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-background/40">
+        <Icon className="size-5" aria-hidden="true" />
+      </span>
+      <div>
+        <p className="font-heading text-3xl leading-none font-semibold text-foreground tabular-nums">
+          {value}
+        </p>
+        <p className="mt-1 text-xs font-medium">{label}</p>
+      </div>
+    </div>
   );
 }

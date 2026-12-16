@@ -20,7 +20,7 @@ export default function AppError({
   }, [error]);
 
   return (
-    <div className="flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-border px-6 py-16 text-center">
+    <div className="flex flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-border bg-card/40 px-6 py-16 text-center">
       <p className="font-medium">Something went wrong loading this page.</p>
       <p className="max-w-sm text-sm text-muted-foreground">
         Please try again. If it keeps happening, the database may not be set up yet.
